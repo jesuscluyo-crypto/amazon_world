@@ -79,12 +79,12 @@ export default function Header() {
         </button>
       </nav>
 
-      {/* CTA Button - WhatsApp */}
+      {/* CTA Button - WhatsApp - Always Filled */}
       <a
         href="https://wa.me/?text=Hola%20Amazon%20World%2C%20me%20gustaría%20obtener%20más%20información%20sobre%20las%20experiencias"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-primary text-white px-7 py-3 rounded-full font-button-text transition-all duration-300 hover:bg-primary-900 active:scale-95 hidden md:block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        className="bg-primary text-white h-10 px-7 rounded-full font-button-text text-sm transition-all duration-300 hover:bg-primary-900 active:scale-95 hidden md:flex items-center focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
         aria-label="Contactar asesor por WhatsApp"
       >
         Contactar Asesor

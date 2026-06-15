@@ -43,7 +43,7 @@ export default function About() {
             <img
               alt="Laguna de los Milagros"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              src="https://lh3.googleusercontent.com/aida/AP1WRLsowt059f_sM3TC7elaB9kI_s8AkJYfpMK0JtGks-TEYRI0qzUFtL3_fMDmlblK7n0AzSEW-PF8sTMua7jOGVGXsQndlxNvKWvgLdotyboiCEGKfl0CILPu2VtH_Yn-5XCsd7tlJIBSGShmxM5G_mSx5tLFMlKTkzYrGv_BSimx-GgXpXyPcl2h2mI-aWaQ72hbpUNPQOw41aDmwKkGqfZQhO3Ir1_szkUPrzHsVYTLKCZE1XdFvALrLq0"
+              src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600&q=80&auto=format&fit=crop"
             />
           </div>
 

@@ -22,7 +22,7 @@ export default function Hero() {
       id="inicio"
       className="relative h-screen flex items-center justify-center overflow-hidden bg-cover bg-center"
       style={{
-        backgroundImage: `url('https://lh3.googleusercontent.com/aida/AP1WRLsb_9zX8NwA0J4QWddfsfKOyDyG9Pi-HCupd5tW4lQE9fXqZXalE6ArouSJU23htjax7NImc51liP3lVMseMVCmKhtzsrFJT-VwnSuVa73AMy8Hp2aSAXgAbIN1f_PHdwsCd73ZQoOtEsr0g0i813HH7Tf0IqWEURF74VjhS5jzs0hdHZuwb1TWs9qSKUTfmhb6EzDlelBPNtmlmxOJZ8nGKsroMoK4T592SnMOlynuY5h2uUWmlVg1d-8')`,
+        backgroundImage: `url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format&fit=crop')`,
       }}
     >
       {/* Overlay with gradient */}
@@ -32,7 +32,7 @@ export default function Hero() {
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         {/* Label */}
         <div className={`transition-all duration-700 ${reveal ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="inline-block text-12px font-bold uppercase tracking-widest text-primary-fixed mb-6 px-4 py-1.5 border border-white/20 rounded-full bg-white/5 backdrop-blur-sm">
+          <span className="inline-block text-12px font-bold uppercase tracking-widest text-white mb-6 px-4 py-1.5 border border-white/30 rounded-full bg-white/10 backdrop-blur-sm">
             Experiencias Inmersivas
           </span>
         </div>

@@ -9,7 +9,7 @@ export default function Experiences() {
         'Navega por aguas místicas rodeado de una biodiversidad sin igual. Una experiencia sensorial entre el canto de aves y el aroma de la selva virgen.',
       tag: 'Expedición',
       image:
-        'https://lh3.googleusercontent.com/aida/AP1WRLsowt059f_sM3TC7elaB9kI_s8AkJYfpMK0JtGks-TEYRI0qzUFtL3_fMDmlblK7n0AzSEW-PF8sTMua7jOGVGXsQndlxNvKWvgLdotyboiCEGKfl0CILPu2VtH_Yn-5XCsd7tlJIBSGShmxM5G_mSx5tLFMlKTkzYrGv_BSimx-GgXpXyPcl2h2mI-aWaQ72hbpUNPQOw41aDmwKkGqfZQhO3Ir1_szkUPrzHsVYTLKCZE1XdFvALrLq0',
+        'https://images.unsplash.com/photo-1511497584788-876760111969?w=1000&q=80&auto=format&fit=crop',
       featured: true,
     },
     {
@@ -18,7 +18,7 @@ export default function Experiences() {
       description: 'Conexión genuina con comunidades Shipibo-Konibo y sus tradiciones milenarias.',
       tag: 'Cultura',
       image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuA23WjHeCaAn383IEsVL1zuQBGTsx4Ui2zoZDoi63bQLKMBs2Tlc0Yvp19dVnIYQq_sgAPRMz2dQQgO3U7SZmWucL_y4BLBB305sIDayGvcPL-rDPk5qt7Uzkp89Kug8JZYOyFYSOhh53DKeNYSrehTH6JArDr433FEP7m3Hh7p77Raj1rrPrTLE6zEACSlvdkZ4BdpVds-Vq6GHV4dp-6mJu42x4_p1DctRabvmI_eqQ4Z2yc7u6o-0CpftzHojy1PMIxKFNbV98Y',
+        'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&q=80&auto=format&fit=crop',
     },
     {
       id: 3,
@@ -26,7 +26,7 @@ export default function Experiences() {
       description: 'Avistamiento de fauna exótica en su hábitat natural, guiado por expertos rastreadores certificados.',
       tag: 'Naturaleza',
       image:
-        'https://lh3.googleusercontent.com/aida/AP1WRLsb_9zX8NwA0J4QWddfsfKOyDyG9Pi-HCupd5tW4lQE9fXqZXalE6ArouSJU23htjax7NImc51liP3lVMseMVCmKhtzsrFJT-VwnSuVa73AMy8Hp2aSAXgAbIN1f_PHdwsCd73ZQoOtEsr0g0i813HH7Tf0IqWEURF74VjhS5jzs0hdHZuwb1TWs9qSKUTfmhb6EzDlelBPNtmlmxOJZ8nGKsroMoK4T592SnMOlynuY5h2uUWmlVg1d-8',
+        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80&auto=format&fit=crop',
     },
     {
       id: 4,
@@ -34,7 +34,7 @@ export default function Experiences() {
       description: 'Captura la esencia del Ucayali con guías fotográficos profesionales y óptica de última generación.',
       tag: 'Arte',
       image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuDH_MmudvSJAgfpgAZlKJXudKRC4CQIVyhCguhT5Q8lX2wUWu13tV9RdDMhJu__yUI30c3TLekAV9jpYjvgaRp3DTUJBV47px6ODH3bgWKVa0re6y0UmhzKLhRlCw0GdQZZraYXmh4dq17m4CDIDv4wurpRIv2SO7vJSSR5uiQH3NJDCT7zSLUgQjhwPx3sadtdxbRtC7elN23IoGG9wpb4kTkE-bEFFNqH919ApjY2lynMcrM4xeJjgEJCDSuko4acWgfAS58Cr7E',
+        'https://images.unsplash.com/photo-1606392641384-da6d440c3514?w=600&q=80&auto=format&fit=crop',
     },
   ];
 
