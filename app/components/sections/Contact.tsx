@@ -19,15 +19,15 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-river-deep">
-      <div className="max-w-container mx-auto px-gutter">
+    <section id="contact" className="py-section-gap px-6 md:px-16 bg-river-deep">
+      <div className="max-w-container-max mx-auto">
         {/* Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-display">
-            Contacta con Nosotros
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+          <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6">
+            Comienza tu Aventura
           </h2>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto">
-            Cuéntanos sobre ti y diseñaremos tu experiencia. Responderemos pronto.
+          <p className="font-body-lg text-body-lg text-river-mist">
+            Cuéntanos sobre ti y diseñaremos la experiencia perfecta. Responderemos en 24 horas.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function Contact() {
         <div className="max-w-2xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className="bg-white/10 backdrop-blur-sm p-8 md:p-12 rounded"
+            className="bg-white/10 backdrop-blur-md p-10 md:p-16 rounded-3xl"
           >
             {/* Name Input */}
             <div className="mb-6">

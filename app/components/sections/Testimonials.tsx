@@ -36,24 +36,25 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <section id="testimonials" className="py-20 md:py-32 bg-white">
-      <div className="max-w-container mx-auto px-gutter">
+    <section className="py-section-gap px-6 md:px-16 bg-surface-bright">
+      <div className="max-w-container-max mx-auto">
         {/* Header */}
-        <h2 className="text-4xl md:text-5xl font-bold text-river-deep text-center mb-16 md:mb-20 font-display">
-          Lo que dicen nuestros clientes
-        </h2>
+        <div className="text-center mb-20 max-w-3xl mx-auto">
+          <span className="font-label-upper text-primary uppercase mb-4 block tracking-widest">
+            • Testimonios
+          </span>
+          <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+            Historias que transforman <span className="italic font-light">vidas.</span>
+          </h2>
+        </div>
 
-        {/* Testimonial */}
+        {/* Testimonial Card */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <p className="text-xl md:text-2xl text-on-surface-variant italic mb-8 leading-relaxed font-light">
+          <p className="font-body-lg text-body-lg text-on-surface-variant italic mb-8 leading-relaxed">
             &quot;{testimonials[activeIndex].text}&quot;
           </p>
-          <p className="text-lg font-semibold text-river-deep mb-2">
-            {testimonials[activeIndex].author}
-          </p>
-          <p className="text-body-md text-tertiary font-medium">
-            {testimonials[activeIndex].role}
-          </p>
+          <p className="font-headline-sm text-primary mb-2">{testimonials[activeIndex].author}</p>
+          <p className="font-button-text text-secondary">{testimonials[activeIndex].role}</p>
         </div>
 
         {/* Navigation Dots */}
@@ -63,9 +64,7 @@ export default function Testimonials() {
               key={idx}
               onClick={() => setActiveIndex(idx)}
               className={`transition-all duration-300 rounded-full ${
-                idx === activeIndex
-                  ? 'w-8 h-2 bg-river-deep'
-                  : 'w-2 h-2 bg-outline-variant hover:bg-river-deep/30'
+                idx === activeIndex ? 'w-8 h-2 bg-primary' : 'w-2 h-2 bg-outline-variant hover:bg-primary/30'
               }`}
               aria-label={`Go to testimonial ${idx + 1}`}
             />

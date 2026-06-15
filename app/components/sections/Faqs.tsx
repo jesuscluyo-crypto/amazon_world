@@ -38,26 +38,31 @@ export default function Faqs() {
   };
 
   return (
-    <section id="faqs" className="py-20 md:py-32 bg-white">
-      <div className="max-w-container mx-auto px-gutter">
+    <section id="faqs" className="py-section-gap px-6 md:px-16 bg-surface">
+      <div className="max-w-container-max mx-auto">
         {/* Header */}
-        <h2 className="text-4xl md:text-5xl font-bold text-river-deep mb-16 md:mb-20 font-display">
-          Preguntas Frecuentes
-        </h2>
+        <div className="text-center mb-20 max-w-3xl mx-auto">
+          <span className="font-label-upper text-primary uppercase mb-4 block tracking-widest">
+            • Preguntas Frecuentes
+          </span>
+          <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight">
+            Resolvemos todas tus <span className="italic font-light">dudas.</span>
+          </h2>
+        </div>
 
         {/* FAQ List */}
         <div className="max-w-3xl mx-auto">
           {faqs.map((faq) => (
-            <div key={faq.id} className="mb-3">
+            <div key={faq.id} className="mb-1">
               <button
                 onClick={() => toggleExpanded(faq.id)}
-                className="w-full flex items-center justify-between p-6 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors"
+                className="w-full flex items-center justify-between p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-colors"
               >
-                <h3 className="text-body-lg font-button text-river-deep text-left font-semibold">
+                <h3 className="font-body-lg text-body-lg text-primary text-left font-semibold">
                   {faq.q}
                 </h3>
                 <svg
-                  className={`w-5 h-5 text-river-deep transition-transform duration-300 flex-shrink-0 ml-4 ${
+                  className={`w-6 h-6 text-primary transition-transform duration-300 flex-shrink-0 ml-4 ${
                     expanded === faq.id ? 'rotate-180' : ''
                   }`}
                   fill="none"
@@ -70,10 +75,8 @@ export default function Faqs() {
 
               {/* Answer */}
               {expanded === faq.id && (
-                <div className="px-6 py-4 bg-surface-container border-t border-surface-container-high">
-                  <p className="text-body-md text-on-surface-variant leading-relaxed">
-                    {faq.a}
-                  </p>
+                <div className="px-8 py-6 bg-surface-container border-t border-outline-variant/20">
+                  <p className="text-body-md text-on-surface-variant leading-relaxed">{faq.a}</p>
                 </div>
               )}
             </div>

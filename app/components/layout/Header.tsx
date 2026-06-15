@@ -1,9 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -13,68 +23,95 @@ export default function Header() {
     setMobileOpen(false);
   };
 
-  const navItems = [
-    { label: 'Inicio', id: 'hero' },
-    { label: 'Experiencias', id: 'experiences' },
-    { label: 'Sobre Nosotros', id: 'about' },
-    { label: 'Contacto', id: 'contact' },
-  ];
-
   return (
-    <header className="fixed top-0 left-0 right-0 h-[72px] backdrop-blur-sm bg-surface-glass border-b border-surface-container-high z-50">
-      <div className="max-w-container mx-auto px-gutter h-full flex items-center justify-between">
-        {/* Logo */}
+    <header
+      className={`fixed top-0 w-full h-20 flex justify-between items-center px-6 md:px-16 z-50 transition-all duration-500 ${
+        scrolled ? 'bg-surface/85 backdrop-blur-xl border-b border-primary/10' : 'bg-transparent'
+      }`}
+      id="main-header"
+    >
+      {/* Logo */}
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+          <span className="text-white text-xl">🌿</span>
+        </div>
         <button
-          onClick={() => scrollToSection('hero')}
-          className="font-headline text-xl font-bold text-river-deep hover:text-primary-700 transition-colors"
+          onClick={() => scrollToSection('inicio')}
+          className="font-display-lg text-2xl tracking-tight text-primary font-bold hover:text-primary-700 transition-colors"
         >
           Amazon World
         </button>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className="text-on-surface hover:text-tertiary transition-colors font-sans text-body-md border-b-2 border-transparent hover:border-tertiary pb-1"
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-on-surface hover:text-river-deep transition-colors p-2"
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
       </div>
 
-      {/* Mobile Navigation Menu */}
+      {/* Desktop Navigation */}
+      <nav className="hidden md:flex gap-10 font-button-text text-button-text uppercase tracking-widest text-11px">
+        <button
+          onClick={() => scrollToSection('inicio')}
+          className="text-primary hover:text-secondary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+        >
+          Inicio
+        </button>
+        <button
+          onClick={() => scrollToSection('nosotros')}
+          className="text-secondary hover:text-primary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+        >
+          Nosotros
+        </button>
+        <button
+          onClick={() => scrollToSection('aventuras')}
+          className="text-secondary hover:text-primary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+        >
+          Nuestras aventuras
+        </button>
+      </nav>
+
+      {/* CTA Button */}
+      <button
+        onClick={() => scrollToSection('contact')}
+        className="bg-primary text-white px-7 py-3 rounded-full font-button-text transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 hidden md:block"
+      >
+        Reservar Ahora
+      </button>
+
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="md:hidden text-primary hover:text-primary-700 transition-colors p-2"
+        aria-label="Toggle menu"
+      >
+        {mobileOpen ? (
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        ) : (
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        )}
+      </button>
+
+      {/* Mobile Navigation */}
       {mobileOpen && (
-        <nav className="md:hidden absolute top-full left-0 right-0 bg-surface-glass border-b border-surface-container-high backdrop-blur-sm">
-          <div className="max-w-container mx-auto px-gutter py-4 flex flex-col gap-3">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-on-surface hover:text-tertiary transition-colors text-body-md text-left py-2"
-              >
-                {item.label}
-              </button>
-            ))}
+        <nav className="md:hidden absolute top-full left-0 right-0 bg-surface/95 backdrop-blur-md border-b border-outline-variant/20">
+          <div className="px-6 py-4 flex flex-col gap-4">
+            <button onClick={() => scrollToSection('inicio')} className="text-primary hover:text-primary-700 text-left">
+              Inicio
+            </button>
+            <button onClick={() => scrollToSection('nosotros')} className="text-secondary hover:text-primary text-left">
+              Nosotros
+            </button>
+            <button
+              onClick={() => scrollToSection('aventuras')}
+              className="text-secondary hover:text-primary text-left"
+            >
+              Nuestras aventuras
+            </button>
+            <button
+              onClick={() => scrollToSection('contact')}
+              className="bg-primary text-white px-6 py-2 rounded-full text-center w-full"
+            >
+              Reservar
+            </button>
           </div>
         </nav>
       )}
