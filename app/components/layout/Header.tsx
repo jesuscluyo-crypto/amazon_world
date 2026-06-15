@@ -52,7 +52,7 @@ export default function Header() {
       <nav className="hidden md:flex gap-10 font-button-text text-button-text uppercase tracking-widest text-11px">
         <button
           onClick={() => scrollToSection('inicio')}
-          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full ${
             scrolled ? 'text-primary hover:text-secondary' : 'text-white hover:text-white/80'
           }`}
           aria-label="Ir a Inicio"
@@ -61,7 +61,7 @@ export default function Header() {
         </button>
         <button
           onClick={() => scrollToSection('nosotros')}
-          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full ${
             scrolled ? 'text-secondary hover:text-primary' : 'text-white/80 hover:text-white'
           }`}
           aria-label="Ir a Nosotros"
@@ -70,7 +70,7 @@ export default function Header() {
         </button>
         <button
           onClick={() => scrollToSection('aventuras')}
-          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-300 hover:after:w-full ${
             scrolled ? 'text-secondary hover:text-primary' : 'text-white/80 hover:text-white'
           }`}
           aria-label="Ir a Nuestras aventuras"
@@ -84,7 +84,11 @@ export default function Header() {
         href="https://wa.me/?text=Hola%20Amazon%20World%2C%20me%20gustaría%20obtener%20más%20información%20sobre%20las%20experiencias"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-primary text-white h-10 px-7 rounded-full font-button-text text-sm transition-all duration-300 hover:bg-primary-900 active:scale-95 hidden md:flex items-center focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        className={`h-10 px-7 rounded-full font-button-text text-sm transition-all duration-300 active:scale-95 hidden md:flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+          scrolled
+            ? 'bg-accent text-white hover:bg-orange-600 focus:ring-accent'
+            : 'bg-white text-primary hover:bg-white/90 focus:ring-white'
+        }`}
         aria-label="Contactar asesor por WhatsApp"
       >
         Contactar Asesor

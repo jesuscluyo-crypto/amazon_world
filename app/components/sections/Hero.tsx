@@ -22,7 +22,7 @@ export default function Hero() {
       id="inicio"
       className="relative h-screen flex items-center justify-center overflow-hidden bg-cover bg-center"
       style={{
-        backgroundImage: `url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format&fit=crop')`,
+        backgroundImage: `url('https://images.unsplash.com/photo-1769794142275-ed099e69b59b?w=1920&q=80&auto=format&fit=crop')`,
       }}
     >
       {/* Overlay with gradient */}
@@ -82,9 +82,9 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-2 animate-bounce">
-        <span className="text-10px uppercase tracking-widest font-bold">Scroll</span>
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center gap-1 animate-bounce">
+        <span className="text-8px uppercase tracking-widest font-bold">Scroll</span>
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
       </div>

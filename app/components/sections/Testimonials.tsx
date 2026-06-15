@@ -6,28 +6,28 @@ export default function Testimonials() {
       text: 'Una experiencia que transformó mi vida. La conexión con la naturaleza fue profunda y auténtica. Los guías son expertos y atentos a cada detalle.',
       author: 'María González',
       location: 'Lima, Perú',
-      image: '👩‍🦰',
+      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop',
       rating: 5,
     },
     {
       text: 'Los guías son expertos apasionados que comparten sabiduría ancestral con respeto genuino. Superó todas mis expectativas.',
       author: 'Carlos Mendez',
       location: 'Buenos Aires, Argentina',
-      image: '👨‍🦱',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop',
       rating: 5,
     },
     {
       text: 'El compromiso con la sostenibilidad es evidente en cada detalle de sus operaciones. Una compañía que realmente se preocupa.',
       author: 'Sofía Rodríguez',
       location: 'Bogotá, Colombia',
-      image: '👩‍🦳',
+      image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&auto=format&fit=crop',
       rating: 5,
     },
     {
       text: 'Fue exactamente lo que necesitaba. Una pausa para reconectarme con lo importante y la naturaleza en su forma más pura.',
       author: 'David Torres',
       location: 'Santiago, Chile',
-      image: '👨‍💼',
+      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&auto=format&fit=crop',
       rating: 5,
     },
   ];
@@ -55,9 +55,11 @@ export default function Testimonials() {
               {/* Top: Image + Quote */}
               <div className="flex gap-6 mb-6">
                 {/* Image */}
-                <div className="w-20 h-20 bg-gradient-to-br from-primary-fixed to-primary-fixed-dim rounded-3xl flex items-center justify-center flex-shrink-0 text-4xl">
-                  {testimonial.image}
-                </div>
+                <img
+                  src={testimonial.image}
+                  alt={testimonial.author}
+                  className="w-20 h-20 rounded-3xl object-cover flex-shrink-0"
+                />
 
                 {/* Quote Box */}
                 <div className="flex-1">

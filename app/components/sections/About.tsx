@@ -43,7 +43,7 @@ export default function About() {
             <img
               alt="Laguna de los Milagros"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600&q=80&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1769794305657-3f570754ca7f?w=600&q=80&auto=format&fit=crop"
             />
           </div>
 

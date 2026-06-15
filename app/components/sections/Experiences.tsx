@@ -9,7 +9,7 @@ export default function Experiences() {
         'Navega por aguas místicas rodeado de una biodiversidad sin igual. Una experiencia sensorial entre el canto de aves y el aroma de la selva virgen.',
       tag: 'Expedición',
       image:
-        'https://images.unsplash.com/photo-1511497584788-876760111969?w=1000&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1769794305664-cfb57957246f?w=1000&q=80&auto=format&fit=crop',
       featured: true,
     },
     {
@@ -18,7 +18,7 @@ export default function Experiences() {
       description: 'Conexión genuina con comunidades Shipibo-Konibo y sus tradiciones milenarias.',
       tag: 'Cultura',
       image:
-        'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1764620757878-742dc20d4e43?w=600&q=80&auto=format&fit=crop',
     },
     {
       id: 3,
@@ -26,7 +26,7 @@ export default function Experiences() {
       description: 'Avistamiento de fauna exótica en su hábitat natural, guiado por expertos rastreadores certificados.',
       tag: 'Naturaleza',
       image:
-        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1470114716159-e389f8712fda?w=600&q=80&auto=format&fit=crop',
     },
     {
       id: 4,
@@ -34,7 +34,7 @@ export default function Experiences() {
       description: 'Captura la esencia del Ucayali con guías fotográficos profesionales y óptica de última generación.',
       tag: 'Arte',
       image:
-        'https://images.unsplash.com/photo-1606392641384-da6d440c3514?w=600&q=80&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80&auto=format&fit=crop',
     },
   ];
 
@@ -53,14 +53,14 @@ export default function Experiences() {
 
         {/* Featured Adventure */}
         <div className="bg-surface-container-low rounded-3xl overflow-hidden mb-6 flex flex-col md:flex-row">
-          <div className="md:w-2/3 h-80 md:h-auto overflow-hidden">
+          <div className="md:w-2/3 h-64 md:h-80 overflow-hidden">
             <img
               alt={adventures[0].title}
               className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               src={adventures[0].image}
             />
           </div>
-          <div className="md:w-1/3 p-10 flex flex-col justify-center">
+          <div className="md:w-1/3 p-8 flex flex-col justify-center">
             <span className="font-label-upper text-primary text-10px mb-4 block uppercase tracking-widest">
               {adventures[0].tag}
             </span>
