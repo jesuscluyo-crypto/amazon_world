@@ -1,11 +1,9 @@
 'use client';
 
-import { Box, Container, Typography, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useState } from 'react';
 
 export default function Faqs() {
-  const [expanded, setExpanded] = useState<string | false>(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   const faqs = [
     {
@@ -35,52 +33,53 @@ export default function Faqs() {
     },
   ];
 
-  const handleChange = (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-    setExpanded(isExpanded ? panel : false);
+  const toggleExpanded = (id: string) => {
+    setExpanded(expanded === id ? null : id);
   };
 
   return (
-    <Box id="faqs" sx={{ py: { xs: 8, md: 12 }, bgcolor: '#fff' }}>
-      <Container maxWidth="lg">
-        <Typography
-          sx={{
-            fontSize: { xs: '2rem', md: '2.8rem' },
-            fontWeight: 700,
-            mb: 8,
-            color: '#1a1a1a',
-            textAlign: 'center',
-            fontFamily: '"Literata", serif',
-          }}
-        >
+    <section id="faqs" className="py-20 md:py-32 bg-white">
+      <div className="max-w-container mx-auto px-gutter">
+        {/* Header */}
+        <h2 className="text-4xl md:text-5xl font-bold text-river-deep mb-16 md:mb-20 font-display">
           Preguntas Frecuentes
-        </Typography>
+        </h2>
 
-        <Box sx={{ maxWidth: '800px', mx: 'auto' }}>
+        {/* FAQ List */}
+        <div className="max-w-3xl mx-auto">
           {faqs.map((faq) => (
-            <Accordion
-              key={faq.id}
-              expanded={expanded === faq.id}
-              onChange={handleChange(faq.id)}
-              sx={{
-                mb: 1.5,
-                border: 'none',
-                bgcolor: '#f8f6f1',
-                boxShadow: 'none',
-                '&:before': { display: 'none' },
-              }}
-            >
-              <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                <Typography sx={{ fontWeight: 600, color: '#1a1a1a', fontSize: '1rem' }}>
+            <div key={faq.id} className="mb-3">
+              <button
+                onClick={() => toggleExpanded(faq.id)}
+                className="w-full flex items-center justify-between p-6 bg-surface-container-low rounded-lg hover:bg-surface-container transition-colors"
+              >
+                <h3 className="text-body-lg font-button text-river-deep text-left font-semibold">
                   {faq.q}
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails sx={{ p: 2, pt: 0, color: '#666', borderTop: '1px solid #eee' }}>
-                {faq.a}
-              </AccordionDetails>
-            </Accordion>
+                </h3>
+                <svg
+                  className={`w-5 h-5 text-river-deep transition-transform duration-300 flex-shrink-0 ml-4 ${
+                    expanded === faq.id ? 'rotate-180' : ''
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </button>
+
+              {/* Answer */}
+              {expanded === faq.id && (
+                <div className="px-6 py-4 bg-surface-container border-t border-surface-container-high">
+                  <p className="text-body-md text-on-surface-variant leading-relaxed">
+                    {faq.a}
+                  </p>
+                </div>
+              )}
+            </div>
           ))}
-        </Box>
-      </Container>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 }

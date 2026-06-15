@@ -1,17 +1,9 @@
 'use client';
 
-import { AppBar, Toolbar, Box, Button, Container } from '@mui/material';
-import { useState, useEffect } from 'react';
-import MenuIcon from '@mui/icons-material/Menu';
-import CloseIcon from '@mui/icons-material/Close';
+import { useState } from 'react';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -28,116 +20,64 @@ export default function Header() {
     { label: 'Contacto', id: 'contact' },
   ];
 
-  if (!isClient) {
-    return (
-      <AppBar
-        position="sticky"
-        sx={{
-          backgroundColor: '#2D5F4F',
-          boxShadow: 'none',
-          borderBottom: '1px solid #D4B896',
-        }}
-      >
-        <Container maxWidth="lg">
-          <Toolbar sx={{ py: 1, px: 0 }}>
-            <Box sx={{ fontFamily: '"Literata", serif', fontSize: '1.5rem', fontWeight: 700, color: '#C89456' }}>
-              Amazon World
-            </Box>
-          </Toolbar>
-        </Container>
-      </AppBar>
-    );
-  }
-
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-
   return (
-    <AppBar
-      position="sticky"
-      sx={{
-        backgroundColor: '#2D5F4F',
-        boxShadow: 'none',
-        borderBottom: '1px solid #D4B896',
-      }}
-    >
-      <Container maxWidth="lg">
-        <Toolbar
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            py: 1,
-            px: 0,
-          }}
+    <header className="fixed top-0 left-0 right-0 h-[72px] backdrop-blur-sm bg-surface-glass border-b border-surface-container-high z-50">
+      <div className="max-w-container mx-auto px-gutter h-full flex items-center justify-between">
+        {/* Logo */}
+        <button
+          onClick={() => scrollToSection('hero')}
+          className="font-headline text-xl font-bold text-river-deep hover:text-primary-700 transition-colors"
         >
-          <Box
-            sx={{
-              fontFamily: '"Literata", serif',
-              fontSize: '1.5rem',
-              fontWeight: 700,
-              color: '#C89456',
-              cursor: 'pointer',
-            }}
-            onClick={() => scrollToSection('hero')}
-          >
-            Amazon World
-          </Box>
+          Amazon World
+        </button>
 
-          {/* Desktop Navigation */}
-          {!isMobile && (
-            <Box sx={{ display: 'flex', gap: 3 }}>
-              {navItems.map((item) => (
-                <Button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  sx={{
-                    color: '#fff',
-                    textTransform: 'none',
-                    fontSize: '1rem',
-                    fontWeight: 500,
-                    '&:hover': {
-                      color: '#C89456',
-                    },
-                  }}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </Box>
-          )}
-
-          {/* Mobile Menu Button */}
-          {isMobile && (
-            <Button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              sx={{ color: '#fff', minWidth: 'auto' }}
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className="text-on-surface hover:text-tertiary transition-colors font-sans text-body-md border-b-2 border-transparent hover:border-tertiary pb-1"
             >
-              {mobileOpen ? <CloseIcon /> : <MenuIcon />}
-            </Button>
-          )}
-        </Toolbar>
+              {item.label}
+            </button>
+          ))}
+        </nav>
 
-        {/* Mobile Navigation */}
-        {mobileOpen && isMobile && (
-          <Box sx={{ display: 'flex', flexDirection: 'column', pb: 2, gap: 1 }}>
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden text-on-surface hover:text-river-deep transition-colors p-2"
+          aria-label="Toggle menu"
+        >
+          {mobileOpen ? (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Navigation Menu */}
+      {mobileOpen && (
+        <nav className="md:hidden absolute top-full left-0 right-0 bg-surface-glass border-b border-surface-container-high backdrop-blur-sm">
+          <div className="max-w-container mx-auto px-gutter py-4 flex flex-col gap-3">
             {navItems.map((item) => (
-              <Button
+              <button
                 key={item.id}
-                fullWidth
                 onClick={() => scrollToSection(item.id)}
-                sx={{
-                  color: '#fff',
-                  textTransform: 'none',
-                  fontSize: '1rem',
-                  justifyContent: 'flex-start',
-                }}
+                className="text-on-surface hover:text-tertiary transition-colors text-body-md text-left py-2"
               >
                 {item.label}
-              </Button>
+              </button>
             ))}
-          </Box>
-        )}
-      </Container>
-    </AppBar>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

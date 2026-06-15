@@ -1,6 +1,5 @@
 'use client';
 
-import { Box, Container, Typography, Card } from '@mui/material';
 import { useState, useEffect } from 'react';
 
 export default function Testimonials() {
@@ -37,85 +36,42 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <Box id="testimonials" sx={{ py: { xs: 8, md: 12 }, bgcolor: '#f8f6f1' }}>
-      <Container maxWidth="lg">
-        <Typography
-          sx={{
-            fontSize: { xs: '2rem', md: '2.8rem' },
-            fontWeight: 700,
-            mb: 8,
-            color: '#1a1a1a',
-            textAlign: 'center',
-            fontFamily: '"Literata", serif',
-          }}
-        >
-          Historias de Nuestros Viajeros
-        </Typography>
+    <section id="testimonials" className="py-20 md:py-32 bg-white">
+      <div className="max-w-container mx-auto px-gutter">
+        {/* Header */}
+        <h2 className="text-4xl md:text-5xl font-bold text-river-deep text-center mb-16 md:mb-20 font-display">
+          Lo que dicen nuestros clientes
+        </h2>
 
-        {/* Testimonial Card */}
-        <Card
-          sx={{
-            maxWidth: '700px',
-            mx: 'auto',
-            p: { xs: 4, md: 6 },
-            border: 'none',
-            bgcolor: '#fff',
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-            textAlign: 'center',
-            mb: 4,
-          }}
-        >
-          <Typography
-            sx={{
-              fontSize: '1.2rem',
-              lineHeight: 1.8,
-              color: '#666',
-              fontStyle: 'italic',
-              mb: 4,
-            }}
-          >
+        {/* Testimonial */}
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <p className="text-xl md:text-2xl text-on-surface-variant italic mb-8 leading-relaxed font-light">
             &quot;{testimonials[activeIndex].text}&quot;
-          </Typography>
-          <Typography
-            sx={{
-              fontWeight: 700,
-              color: '#1a1a1a',
-              fontSize: '1.05rem',
-              mb: 0.5,
-            }}
-          >
+          </p>
+          <p className="text-lg font-semibold text-river-deep mb-2">
             {testimonials[activeIndex].author}
-          </Typography>
-          <Typography
-            sx={{
-              color: '#2D5F4F',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-            }}
-          >
+          </p>
+          <p className="text-body-md text-tertiary font-medium">
             {testimonials[activeIndex].role}
-          </Typography>
-        </Card>
+          </p>
+        </div>
 
-        {/* Dots */}
-        <Box sx={{ display: 'flex', gap: 1.5, justifyContent: 'center' }}>
+        {/* Navigation Dots */}
+        <div className="flex gap-3 justify-center">
           {testimonials.map((_, idx) => (
-            <Box
+            <button
               key={idx}
               onClick={() => setActiveIndex(idx)}
-              sx={{
-                width: idx === activeIndex ? '24px' : '8px',
-                height: '8px',
-                borderRadius: '4px',
-                bgcolor: idx === activeIndex ? '#2D5F4F' : '#ddd',
-                cursor: 'pointer',
-                transition: 'all 200ms ease-out',
-              }}
+              className={`transition-all duration-300 rounded-full ${
+                idx === activeIndex
+                  ? 'w-8 h-2 bg-river-deep'
+                  : 'w-2 h-2 bg-outline-variant hover:bg-river-deep/30'
+              }`}
+              aria-label={`Go to testimonial ${idx + 1}`}
             />
           ))}
-        </Box>
-      </Container>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 }

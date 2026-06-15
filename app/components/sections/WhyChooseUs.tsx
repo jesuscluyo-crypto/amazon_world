@@ -1,72 +1,43 @@
 'use client';
 
-import { Box, Container, Typography } from '@mui/material';
-
 export default function WhyChooseUs() {
   const reasons = [
     {
       title: 'Expertos con Pasión',
-      description: 'Nuestros guías combinan experiencia profesional con amor genuino por la Amazonía y su gente.',
+      description: 'Nuestros guías combinan experiencia profesional con amor genuino por la Amazonía.',
     },
     {
       title: 'Sostenibilidad Real',
-      description: 'Cada experiencia contribuye directamente a la protección de bosques y comunidades locales.',
+      description: 'Cada experiencia contribuye a la protección de bosques y comunidades locales.',
     },
     {
-      title: 'Transformación Garantizada',
-      description: 'Viajeros de todo el mundo regresan con perspectivas nuevas sobre naturaleza y vida.',
+      title: 'Garantizado',
+      description: 'Miles de viajeros regresan con perspectivas nuevas sobre naturaleza y vida.',
     },
   ];
 
   return (
-    <Box id="why-us" sx={{ py: { xs: 8, md: 12 }, bgcolor: '#fff' }}>
-      <Container maxWidth="lg">
-        <Typography
-          sx={{
-            fontSize: { xs: '2.2rem', md: '3.2rem' },
-            fontWeight: 800,
-            mb: 10,
-            color: '#2D5F4F',
-            textAlign: 'center',
-            fontFamily: '"Literata", serif',
-          }}
-        >
-          ¿Por Qué Elegirnos?
-        </Typography>
+    <section id="why-us" className="py-20 md:py-32 bg-surface">
+      <div className="max-w-container mx-auto px-gutter">
+        {/* Header */}
+        <h2 className="text-4xl md:text-5xl font-bold text-river-deep mb-16 md:mb-20 font-display">
+          Brindamos para el viajero con aventura
+        </h2>
 
-        {/* 3 Subsecciones */}
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' },
-            gap: { xs: 5, md: 7 },
-          }}
-        >
+        {/* 3 Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
           {reasons.map((reason, idx) => (
-            <Box key={idx}>
-              <Typography
-                sx={{
-                  fontSize: '1.5rem',
-                  fontWeight: 700,
-                  color: '#2D5F4F',
-                  mb: 3,
-                }}
-              >
+            <div key={idx}>
+              <h3 className="text-2xl font-semibold text-river-deep mb-3 font-display">
                 {reason.title}
-              </Typography>
-              <Typography
-                sx={{
-                  color: '#666',
-                  lineHeight: 1.9,
-                  fontSize: '1.05rem',
-                }}
-              >
+              </h3>
+              <p className="text-body-md text-on-surface-variant leading-relaxed">
                 {reason.description}
-              </Typography>
-            </Box>
+              </p>
+            </div>
           ))}
-        </Box>
-      </Container>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 }

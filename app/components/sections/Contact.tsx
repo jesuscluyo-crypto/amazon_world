@@ -1,6 +1,5 @@
 'use client';
 
-import { Box, Container, Typography, TextField, Button } from '@mui/material';
 import { useState } from 'react';
 
 export default function Contact() {
@@ -20,104 +19,94 @@ export default function Contact() {
   };
 
   return (
-    <Box id="contact" sx={{ py: { xs: 8, md: 12 }, bgcolor: '#f8f6f1' }}>
-      <Container maxWidth="lg">
-        <Typography
-          sx={{
-            fontSize: { xs: '2rem', md: '2.8rem' },
-            fontWeight: 700,
-            mb: 2,
-            color: '#1a1a1a',
-            textAlign: 'center',
-            fontFamily: '"Literata", serif',
-          }}
-        >
-          Contacta con Nosotros
-        </Typography>
+    <section id="contact" className="py-20 md:py-32 bg-river-deep">
+      <div className="max-w-container mx-auto px-gutter">
+        {/* Header */}
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-display">
+            Contacta con Nosotros
+          </h2>
+          <p className="text-lg text-white/80 max-w-2xl mx-auto">
+            Cuéntanos sobre ti y diseñaremos tu experiencia. Responderemos pronto.
+          </p>
+        </div>
 
-        <Typography
-          sx={{
-            fontSize: '1.1rem',
-            color: '#666',
-            textAlign: 'center',
-            maxWidth: '600px',
-            mx: 'auto',
-            mb: 6,
-            lineHeight: 1.8,
-          }}
-        >
-          Cuéntanos sobre ti y diseñaremos la experiencia perfecta. Responderemos en 24 horas.
-        </Typography>
-
-        {/* Form */}
-        <Box
-          component="form"
-          onSubmit={handleSubmit}
-          sx={{
-            maxWidth: '600px',
-            mx: 'auto',
-            p: 4,
-            bgcolor: '#fff',
-            borderRadius: '12px',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-          }}
-        >
-          <TextField
-            fullWidth
-            label="Nombre"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            sx={{ mb: 2 }}
-          />
-
-          <TextField
-            fullWidth
-            label="Email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            sx={{ mb: 2 }}
-          />
-
-          <TextField
-            fullWidth
-            label="Mensaje"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            multiline
-            rows={4}
-            required
-            sx={{ mb: 3 }}
-          />
-
-          <Button
-            fullWidth
-            variant="contained"
-            type="submit"
-            sx={{
-              bgcolor: '#2D5F4F',
-              color: '#fff',
-              fontWeight: 700,
-              py: 1.5,
-              borderRadius: '8px',
-              '&:hover': { bgcolor: '#1a3a2e' },
-            }}
+        {/* Form Container */}
+        <div className="max-w-2xl mx-auto">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white/10 backdrop-blur-sm p-8 md:p-12 rounded"
           >
-            Enviar Solicitud
-          </Button>
+            {/* Name Input */}
+            <div className="mb-6">
+              <label htmlFor="name" className="text-label-upper text-white/80 block mb-2">
+                Nombre
+              </label>
+              <input
+                id="name"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 border border-white/20 rounded bg-white/5 text-white placeholder-white/40 focus:outline-none focus:border-white/50 transition-colors"
+                placeholder="Tu nombre completo"
+              />
+            </div>
 
-          {submitted && (
-            <Typography sx={{ mt: 2, color: '#10b981', textAlign: 'center', fontWeight: 600 }}>
-              ✓ ¡Solicitud enviada!
-            </Typography>
-          )}
-        </Box>
-      </Container>
-    </Box>
+            {/* Email Input */}
+            <div className="mb-6">
+              <label htmlFor="email" className="text-label-upper text-white/80 block mb-2">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 border border-white/20 rounded bg-white/5 text-white placeholder-white/40 focus:outline-none focus:border-white/50 transition-colors"
+                placeholder="tu@email.com"
+              />
+            </div>
+
+            {/* Message Input */}
+            <div className="mb-8">
+              <label htmlFor="message" className="text-label-upper text-white/80 block mb-2">
+                Mensaje
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                required
+                rows={5}
+                className="w-full px-4 py-3 border border-white/20 rounded bg-white/5 text-white placeholder-white/40 focus:outline-none focus:border-white/50 transition-colors resize-none"
+                placeholder="Cuéntanos más sobre tu experiencia ideal..."
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full bg-white text-river-deep hover:bg-white/90 py-4 rounded font-semibold mb-4 transition-all duration-300"
+            >
+              Enviar Solicitud
+            </button>
+
+            {/* Success Message */}
+            {submitted && (
+              <div className="text-center">
+                <p className="text-body-md text-white/80 font-semibold">
+                  ✓ ¡Solicitud enviada exitosamente!
+                </p>
+              </div>
+            )}
+          </form>
+        </div>
+      </div>
+    </section>
   );
 }

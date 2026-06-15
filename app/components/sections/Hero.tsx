@@ -1,6 +1,5 @@
 'use client';
 
-import { Box, Container, Typography, Button } from '@mui/material';
 import Image from 'next/image';
 
 export default function Hero() {
@@ -12,139 +11,53 @@ export default function Hero() {
     }
   };
 
+  const handleWhatsApp = () => {
+    const message = 'Hola, me gustaría conocer más sobre las experiencias de Amazon World.';
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+  };
+
   return (
-    <Box
+    <section
       id="hero"
-      sx={{
-        position: 'relative',
-        width: '100%',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: '#fff',
-        overflow: 'hidden',
-      }}
+      className="relative w-full min-h-screen flex items-center overflow-hidden pt-[72px] md:pt-0"
     >
-      {/* Background Image - Peruvian Amazon Landscape */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: 0,
-          '& img': {
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-          },
-        }}
-      >
+      {/* Background Image */}
+      <div className="absolute top-0 left-0 w-full h-full z-0">
         <Image
-          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80"
-          alt="Amazonía Peruana - Río y Selva Tropical"
+          src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80"
+          alt="Amazonía Peruana"
           fill
           priority
-          style={{ objectFit: 'cover', objectPosition: 'center' }}
+          className="w-full h-full object-cover"
         />
-      </Box>
+      </div>
 
-      {/* Dark Overlay for Text Readability */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.6) 100%)',
-          zIndex: 1,
-        }}
-      />
+      {/* Dark Overlay */}
+      <div className="absolute top-0 left-0 w-full h-full bg-black/40 z-1"></div>
 
-      {/* Content - Statify Style */}
-      <Container maxWidth="md" sx={{ position: 'relative', zIndex: 2 }}>
-        <Box sx={{ textAlign: 'center', maxWidth: '700px', mx: 'auto', py: { xs: 12, md: 20 } }}>
-          {/* Main Heading - Multi-line Emphasis */}
-          <Typography
-            component="h1"
-            sx={{
-              fontSize: { xs: '2.5rem', sm: '3.5rem', md: '4.5rem', lg: '5rem' },
-              fontWeight: 700,
-              lineHeight: 1.2,
-              mb: 6,
-              color: '#fff',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-              letterSpacing: '-0.01em',
-              textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
-            }}
-          >
-            Pucallpa No Se Visita,
-            <br />
-            Se <span style={{ color: '#E8B874' }}>Vive</span>
-          </Typography>
+      {/* Content */}
+      <div className="max-w-container mx-auto px-gutter w-full relative z-10 py-20 md:py-32">
+        <div className="max-w-2xl">
+          {/* Main Heading */}
+          <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6 font-display">
+            Productos Amazónicos
+          </h1>
 
           {/* Subheading */}
-          <Typography
-            sx={{
-              fontSize: { xs: '1rem', md: '1.25rem' },
-              lineHeight: 1.7,
-              color: 'rgba(255, 255, 255, 0.9)',
-              mb: 8,
-              maxWidth: '600px',
-              mx: 'auto',
-              fontWeight: 400,
-              letterSpacing: '0.3px',
-            }}
-          >
-            Casi 30 años creando experiencias transformadoras en el corazón del Amazonas. Conecta con la naturaleza, la cultura ancestral y el espíritu vibrante de la selva peruana.
-          </Typography>
+          <p className="text-xl md:text-2xl text-white/90 mb-10 font-light">
+            con la selva
+          </p>
 
-          {/* CTA Button - Statify Style */}
-          <Button
-            size="large"
-            sx={{
-              bgcolor: '#E8B874',
-              color: '#1a1a1a',
-              fontWeight: 600,
-              px: 6,
-              py: 1.8,
-              borderRadius: '8px',
-              fontSize: '1rem',
-              textTransform: 'none',
-              transition: 'all 250ms ease',
-              boxShadow: '0 4px 20px rgba(232, 184, 116, 0.2)',
-              '&:hover': {
-                bgcolor: '#f5c589',
-                transform: 'translateY(-2px)',
-                boxShadow: '0 8px 30px rgba(232, 184, 116, 0.3)',
-              },
-            }}
+          {/* CTA Button */}
+          <button
             onClick={() => scrollToSection('experiences')}
+            className="bg-white text-river-deep px-8 py-3 font-semibold hover:bg-white/90 transition-all duration-300 rounded"
           >
-            Explorar Experiencias
-          </Button>
-
-          {/* Scroll Indicator */}
-          <Box
-            sx={{
-              position: 'absolute',
-              bottom: 40,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              animation: 'bounce 2.5s infinite',
-              '@keyframes bounce': {
-                '0%, 100%': { transform: 'translateX(-50%) translateY(0)', opacity: 0.7 },
-                '50%': { transform: 'translateX(-50%) translateY(10px)', opacity: 1 },
-              },
-            }}
-          >
-            <Typography sx={{ color: '#E8B874', fontSize: '1.5rem' }}>↓</Typography>
-          </Box>
-        </Box>
-      </Container>
-    </Box>
+            Descubrir
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

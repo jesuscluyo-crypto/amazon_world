@@ -1,90 +1,91 @@
 'use client';
 
-import { Box, Container, Typography, Link, Divider } from '@mui/material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import PhoneIcon from '@mui/icons-material/Phone';
-import EmailIcon from '@mui/icons-material/Email';
-
 export default function Footer() {
   return (
-    <Box sx={{ bgcolor: '#2D5F4F', color: '#fff', py: 6 }}>
-      <Container maxWidth="lg">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+    <footer className="bg-river-deep text-white py-16">
+      <div className="max-w-container mx-auto px-gutter">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 mb-10">
           {/* About */}
-          <Box>
-            <Typography variant="h4" sx={{ mb: 2, color: '#C89456', fontWeight: 600 }}>
+          <div>
+            <h3 className="text-headline-sm font-headline font-bold mb-4 text-tertiary-100">
               Amazon World
-            </Typography>
-            <Typography variant="body2" sx={{ color: '#E8B874', lineHeight: 1.8 }}>
+            </h3>
+            <p className="text-body-md text-white/80 leading-relaxed">
               Pioneros del turismo amazónico desde hace casi 30 años. Creadores de experiencias que transforman vidas.
-            </Typography>
-          </Box>
+            </p>
+          </div>
 
           {/* Contact Info */}
-          <Box>
-            <Typography variant="h4" sx={{ mb: 2, color: '#C89456', fontWeight: 600 }}>
+          <div>
+            <h4 className="text-headline-sm font-headline font-bold mb-4 text-tertiary-100">
               Contacto
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'flex-start' }}>
-              <PhoneIcon sx={{ mt: 0.5, fontSize: '1.2rem' }} />
-              <Box>
-                <Typography variant="body2">Gerencia: 961-621-577</Typography>
-                <Typography variant="body2">Reservas: 954-087-961</Typography>
-              </Box>
-            </Box>
-            <Box sx={{ display: 'flex', gap: 1, mb: 2, alignItems: 'flex-start' }}>
-              <EmailIcon sx={{ mt: 0.5, fontSize: '1.2rem' }} />
-              <Box>
-                <Typography variant="body2">
-                  <Link href="mailto:reservas.amazonworld@gmail.com" sx={{ color: '#E8B874', textDecoration: 'none' }}>
+            </h4>
+            <div className="space-y-3">
+              <div>
+                <p className="text-body-md text-white/80">
+                  <span className="font-semibold">Gerencia:</span> 961-621-577
+                </p>
+                <p className="text-body-md text-white/80">
+                  <span className="font-semibold">Reservas:</span> 954-087-961
+                </p>
+              </div>
+              <div>
+                <p className="text-body-md">
+                  <a
+                    href="mailto:reservas.amazonworld@gmail.com"
+                    className="text-white/80 hover:text-white transition-colors"
+                  >
                     reservas.amazonworld@gmail.com
-                  </Link>
-                </Typography>
-              </Box>
-            </Box>
-          </Box>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
 
           {/* Location */}
-          <Box>
-            <Typography variant="h4" sx={{ mb: 2, color: '#C89456', fontWeight: 600 }}>
+          <div>
+            <h4 className="text-headline-sm font-headline font-bold mb-4 text-tertiary-100">
               Ubicación
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
-              <LocationOnIcon sx={{ mt: 0.5, fontSize: '1.2rem' }} />
-              <Box>
-                <Typography variant="body2">Jr. Zavala 647 – Callería</Typography>
-                <Typography variant="body2">Pucallpa, Perú</Typography>
-              </Box>
-            </Box>
-          </Box>
+            </h4>
+            <div className="text-body-md text-white/80 space-y-1">
+              <p>Jr. Zavala 647 – Callería</p>
+              <p>Pucallpa, Perú</p>
+            </div>
+          </div>
 
-          {/* Related */}
-          <Box>
-            <Typography variant="h4" sx={{ mb: 2, color: '#C89456', fontWeight: 600 }}>
+          {/* Services */}
+          <div>
+            <h4 className="text-headline-sm font-headline font-bold mb-4 text-tertiary-100">
               Servicios
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <Link href="#experiences" sx={{ color: '#E8B874', textDecoration: 'none', '&:hover': { color: '#fff' } }}>
+            </h4>
+            <div className="space-y-2">
+              <a
+                href="#experiences"
+                className="text-body-md text-white/80 hover:text-white transition-colors block"
+              >
                 Experiencias
-              </Link>
-              <Link href="#about" sx={{ color: '#E8B874', textDecoration: 'none', '&:hover': { color: '#fff' } }}>
+              </a>
+              <a
+                href="#about"
+                className="text-body-md text-white/80 hover:text-white transition-colors block"
+              >
                 Sobre Nosotros
-              </Link>
-              <Typography variant="body2" sx={{ color: '#E8B874' }}>
-                Sachamama Ecolodge
-              </Typography>
-            </Box>
-          </Box>
+              </a>
+              <p className="text-body-md text-white/80">Sachamama Ecolodge</p>
+            </div>
+          </div>
         </div>
 
-        <Divider sx={{ bgcolor: '#D4B896', my: 3 }} />
+        {/* Divider */}
+        <div className="border-t border-white/20 my-8" />
 
-        <Box sx={{ textAlign: 'center' }}>
-          <Typography variant="body2" sx={{ color: '#E8B874' }}>
+        {/* Copyright */}
+        <div className="text-center">
+          <p className="text-body-md text-white/70">
             © 2024 Amazon World. Todos los derechos reservados. | Pucallpa - Amazonía Peruana
-          </Typography>
-        </Box>
-      </Container>
-    </Box>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }
