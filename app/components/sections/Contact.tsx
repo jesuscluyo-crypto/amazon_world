@@ -88,13 +88,16 @@ export default function Contact() {
               />
             </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full bg-white text-river-deep hover:bg-white/90 py-4 rounded font-semibold mb-4 transition-all duration-300"
+            {/* Submit Button - WhatsApp CTA */}
+            <a
+              href="https://wa.me/?text=Hola%20Amazon%20World%2C%20me%20gustaría%20obtener%20más%20información%20sobre%20las%20experiencias"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-white text-river-deep hover:bg-white/90 py-4 rounded font-semibold mb-4 transition-all duration-300 block text-center focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+              aria-label="Contactar asesor por WhatsApp"
             >
-              Enviar Solicitud
-            </button>
+              Contactar Asesor
+            </a>
 
             {/* Success Message */}
             {submitted && (

@@ -26,7 +26,9 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 w-full h-20 flex justify-between items-center px-6 md:px-16 z-50 transition-all duration-500 ${
-        scrolled ? 'bg-surface/85 backdrop-blur-xl border-b border-primary/10' : 'bg-transparent'
+        scrolled
+          ? 'bg-surface/95 backdrop-blur-xl border-b border-primary/20'
+          : 'bg-gradient-to-b from-black/40 to-transparent'
       }`}
       id="main-header"
     >
@@ -37,7 +39,10 @@ export default function Header() {
         </div>
         <button
           onClick={() => scrollToSection('inicio')}
-          className="font-display-lg text-2xl tracking-tight text-primary font-bold hover:text-primary-700 transition-colors"
+          className={`font-display-lg text-2xl tracking-tight font-bold hover:opacity-80 transition-colors ${
+            scrolled ? 'text-primary' : 'text-white'
+          }`}
+          aria-label="Amazon World - Ir al inicio"
         >
           Amazon World
         </button>
@@ -47,31 +52,43 @@ export default function Header() {
       <nav className="hidden md:flex gap-10 font-button-text text-button-text uppercase tracking-widest text-11px">
         <button
           onClick={() => scrollToSection('inicio')}
-          className="text-primary hover:text-secondary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+            scrolled ? 'text-primary hover:text-secondary' : 'text-white hover:text-white/80'
+          }`}
+          aria-label="Ir a Inicio"
         >
           Inicio
         </button>
         <button
           onClick={() => scrollToSection('nosotros')}
-          className="text-secondary hover:text-primary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+            scrolled ? 'text-secondary hover:text-primary' : 'text-white/80 hover:text-white'
+          }`}
+          aria-label="Ir a Nosotros"
         >
           Nosotros
         </button>
         <button
           onClick={() => scrollToSection('aventuras')}
-          className="text-secondary hover:text-primary transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full"
+          className={`transition-colors relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-tertiary after:transition-all after:duration-300 hover:after:w-full ${
+            scrolled ? 'text-secondary hover:text-primary' : 'text-white/80 hover:text-white'
+          }`}
+          aria-label="Ir a Nuestras aventuras"
         >
           Nuestras aventuras
         </button>
       </nav>
 
-      {/* CTA Button */}
-      <button
-        onClick={() => scrollToSection('contact')}
-        className="bg-primary text-white px-7 py-3 rounded-full font-button-text transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 hidden md:block"
+      {/* CTA Button - WhatsApp */}
+      <a
+        href="https://wa.me/?text=Hola%20Amazon%20World%2C%20me%20gustaría%20obtener%20más%20información%20sobre%20las%20experiencias"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="bg-primary text-white px-7 py-3 rounded-full font-button-text transition-all duration-300 hover:bg-primary-900 active:scale-95 hidden md:block focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+        aria-label="Contactar asesor por WhatsApp"
       >
-        Reservar Ahora
-      </button>
+        Contactar Asesor
+      </a>
 
       {/* Mobile Menu Button */}
       <button
@@ -106,12 +123,14 @@ export default function Header() {
             >
               Nuestras aventuras
             </button>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="bg-primary text-white px-6 py-2 rounded-full text-center w-full"
+            <a
+              href="https://wa.me/?text=Hola%20Amazon%20World%2C%20me%20gustaría%20obtener%20más%20información%20sobre%20las%20experiencias"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary text-white px-6 py-2 rounded-full text-center w-full block hover:bg-primary-900 transition-colors"
             >
-              Reservar
-            </button>
+              Contactar Asesor
+            </a>
           </div>
         </nav>
       )}

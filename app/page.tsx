@@ -4,7 +4,6 @@ import Statistics from '@/components/sections/Statistics';
 import About from '@/components/sections/About';
 import Experiences from '@/components/sections/Experiences';
 import Testimonials from '@/components/sections/Testimonials';
-import Faqs from '@/components/sections/Faqs';
 import Contact from '@/components/sections/Contact';
 import Footer from '@/components/layout/Footer';
 
@@ -17,7 +16,6 @@ export default function Home() {
       <About />
       <Experiences />
       <Testimonials />
-      <Faqs />
       <Contact />
       <Footer />
     </>
